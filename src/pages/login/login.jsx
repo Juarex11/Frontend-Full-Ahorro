@@ -18,15 +18,15 @@ const Login = () => {
     const fetchData = async () => {
       try {
         const [empresaRes, recursosRes] = await Promise.all([
-          fetch("https://apiricoton.cartavirtual.shop/api/empresa"),
-          fetch("https://apiricoton.cartavirtual.shop/api/recursos-empresa"),
+          fetch("https://apigl.cartavirtual.shop/api/empresa"),
+          fetch("https://apigl.cartavirtual.shop/api/recursos-empresa"),
         ]);
 
         const empresaData = await empresaRes.json();
         const recursosData = await recursosRes.json();
 
         setEmpresaNombre(empresaData.nombre || "Empresa");
-        setLogoUrl(`https://apiricoton.cartavirtual.shop/${recursosData.logo_url}`);
+        setLogoUrl(`https://apigl.cartavirtual.shop/${recursosData.logo_url}`);
       } catch (err) {
         console.error("Error cargando datos:", err);
       }
@@ -64,7 +64,7 @@ const Login = () => {
 
     try {
       // 🔹 Obtener administrador
-      const response = await fetch("https://apiricoton.cartavirtual.shop/api/administrador");
+      const response = await fetch("https://apigl.cartavirtual.shop/api/administrador");
       if (!response.ok) throw new Error("Error al conectar con el servidor");
       const admin = await response.json();
 

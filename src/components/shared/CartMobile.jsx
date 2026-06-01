@@ -23,7 +23,7 @@ const CartMobile = ({ show, onClose, cart, setCart, darkMode }) => {
 
   useEffect(() => {
     // Obtener teléfono de la empresa
-    fetch("https://apiricoton.cartavirtual.shop/api/empresa")
+    fetch("https://apigl.cartavirtual.shop/api/empresa")
       .then((res) => res.json())
       .then((data) => {
         if (data && data.telefono) {

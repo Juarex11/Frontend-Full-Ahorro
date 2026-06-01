@@ -20,7 +20,7 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
 
       try {
         const response = await fetch(
-          "https://apiricoton.cartavirtual.shop/api/categorias"
+          "https://apigl.cartavirtual.shop/api/categorias"
         );
 
         if (!response.ok) {
@@ -71,21 +71,17 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
           <div
             className={`flex items-center p-4 w-full rounded-2xl transition-all duration-300
               text-white shadow-lg`}
-            style={{
-              background: `linear-gradient(135deg, ${
-                categoryInfo.dominantColor || "#F0320C"
-              } 0%, ${
-                categoryInfo.dominantColor
-                  ? categoryInfo.dominantColor + "aa"
-                  : "#ff5a36"
-              } 100%)`,
-            }}
+style={{
+  background: "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
+  border: "1px solid #7f1d1d",
+}}
           >
             <div className="w-1/3 pr-3">
               <img
-                src={`https://apiricoton.cartavirtual.shop/${categoryInfo.imagen_url}`}
+                src={`https://apigl.cartavirtual.shop/${categoryInfo.imagen_url}`}
                 alt={categoryInfo.nombre}
-                className="w-full h-auto object-contain rounded-lg"
+                className="w-full h-24 object-cover rounded-lg"
+
                 onError={(e) =>
                   (e.target.src =
                     "https://via.placeholder.com/150?text=Sin+Imagen")
@@ -109,21 +105,17 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
             <div
               className={`flex flex-col justify-between p-3 h-full rounded-xl border transition-all duration-300
                 min-h-[320px] text-white shadow-md`}
-              style={{
-                background: `linear-gradient(135deg, ${
-                  categoryInfo.dominantColor || "#F0320C"
-                } 0%, ${
-                  categoryInfo.dominantColor
-                    ? categoryInfo.dominantColor + "aa"
-                    : "#ff5a36"
-                } 100%)`,
-              }}
+           style={{
+  background: "linear-gradient(135deg, #dc2626 0%, #991b1b 100%)",
+  border: "1px solid #7f1d1d",
+}}
             >
               <div className="flex justify-center mb-4">
                 <img
-                  src={`https://apiricoton.cartavirtual.shop/${categoryInfo.imagen_url}`}
+                  src={`https://apigl.cartavirtual.shop/${categoryInfo.imagen_url}`}
                   alt={categoryInfo.nombre}
-                  className="w-36 h-36 md:w-44 md:h-44 object-contain rounded-xl"
+                 className="w-full h-48 object-cover rounded-xl"
+
                   onError={(e) =>
                     (e.target.src =
                       "https://via.placeholder.com/150?text=Sin+Imagen")
@@ -145,45 +137,42 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
         )}
 
         {/* Tarjetas de productos */}
-        {products.map((product) => (
-          <div
-            key={product.id_producto}
-            className={`flex flex-col justify-between p-3 w-full rounded-xl border transition-all duration-300 cursor-pointer
-              ${
-                darkMode
-                  ? "bg-[#262837] border-gray-700 text-gray-300"
-                  : "bg-gray-50 border-gray-200 text-gray-900"
-              }`}
-            onClick={() => openModal(product)}
-          >
-            <img
-              src={`https://apiricoton.cartavirtual.shop/${product.imagen_url}`}
-              alt={product.nombre}
-              className="w-28 h-28 md:w-32 md:h-32 object-cover rounded-lg mx-auto"
-              onError={(e) =>
-                (e.target.src =
-                  "https://via.placeholder.com/150?text=Sin+Imagen")
-              }
-            />
-            <div className="flex flex-col text-left w-full mt-3 flex-grow">
-              <h4 className="font-semibold text-base md:text-lg">
-                {product.nombre}
-              </h4>
-              <p className="text-sm mt-1">Precio: S/ {product.precio}</p>
-            </div>
+     {products.map((product) => (
+  <div
+    key={product.id_producto}
+    className="flex flex-col justify-between p-3 w-full rounded-xl border border-gray-200 bg-gray-100 transition-all duration-300 cursor-pointer hover:border-red-700 hover:shadow-lg hover:shadow-red-900/30"
+    onClick={() => openModal(product)}
+  >
+    <img
+      src={`https://apigl.cartavirtual.shop/${product.imagen_url}`}
+      alt={product.nombre}
+     className="w-full h-40 object-cover rounded-lg"
 
-            <button
-              className="mt-3 w-full py-2 rounded-lg font-medium flex items-center justify-center bg-[#F0320C] hover:bg-[#d42c0b] text-white"
-              onClick={(e) => {
-                e.stopPropagation(); // evita abrir modal al hacer click en añadir
-                addToCart(product);
-              }}
-            >
-              <FaShoppingCart size={18} className="mr-2" />
-              Añadir
-            </button>
-          </div>
-        ))}
+      onError={(e) =>
+        (e.target.src = "https://via.placeholder.com/150?text=Sin+Imagen")
+      }
+    />
+    <div className="flex flex-col text-left w-full mt-3 flex-grow">
+      <h4 className="font-bold text-lg md:text-xl text-gray-900">
+        {product.nombre}
+      </h4>
+      <p className="text-base md:text-lg mt-1 font-bold text-red-600">
+        S/. {product.precio}
+      </p>
+    </div>
+
+    <button
+      className="mt-3 w-full py-2 rounded-lg font-bold flex items-center justify-center bg-red-600 hover:bg-red-700 text-white transition-all"
+      onClick={(e) => {
+        e.stopPropagation();
+        addToCart(product);
+      }}
+    >
+      <FaShoppingCart size={18} className="mr-2" />
+      Añadir
+    </button>
+  </div>
+))}
       </div>
 
       {/* Modal detalle producto */}
@@ -196,12 +185,13 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
 
           <div
             className={`fixed right-0 top-0 h-full z-50 overflow-y-auto flex flex-col justify-between ${
-              darkMode ? "bg-[#1F1D2B] text-gray-300" : "bg-white text-gray-900"
+             "bg-[#111111] text-white"
+
             } w-full max-w-[420px]`}
           >
             <div
               className={`flex items-center justify-between px-5 py-4 border-b relative ${
-                darkMode ? "border-gray-700" : "border-gray-200"
+                "border-gray-800"
               }`}
             >
               <h2 className="text-lg font-semibold mx-auto">Detalle del producto</h2>
@@ -216,9 +206,10 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
             <div className="flex-grow overflow-y-auto pt-6 px-6 pb-2">
               <div className="flex justify-center mb-6">
                 <img
-                  src={`https://apiricoton.cartavirtual.shop/${selectedProduct.imagen_url}`}
+                  src={`https://apigl.cartavirtual.shop/${selectedProduct.imagen_url}`}
                   alt={selectedProduct.nombre}
-                  className="w-56 h-56 sm:w-60 sm:h-60 object-cover rounded-xl"
+                 className="w-full h-64 object-cover rounded-xl"
+
                   onError={(e) =>
                     (e.target.src =
                       "https://via.placeholder.com/250?text=Sin+Imagen")
@@ -228,7 +219,7 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
 
               <hr
                 className={`w-full mx-auto mb-4 ${
-                  darkMode ? "border-gray-700" : "border-gray-200"
+                  "border-gray-800"
                 }`}
               />
 
@@ -237,11 +228,8 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
                 <p className="text-lg mb-2">
                   <span className="font-semibold">Precio:</span> S/ {selectedProduct.precio}
                 </p>
-                <p
-                  className={`text-base mb-6 ${
-                    darkMode ? "text-gray-200" : "text-gray-900"
-                  }`}
-                >
+                <p className="text-base mb-6 text-gray-200">
+
                   <span className="font-semibold">Descripción:</span> {selectedProduct.descripcion}
                 </p>
               </div>
@@ -249,11 +237,12 @@ const Card = ({ darkMode, products, addToCart, selectedCategory }) => {
 
             <div
               className={`p-4 border-t ${
-                darkMode ? "border-gray-700" : "border-gray-200"
+                "border-gray-800"
               }`}
             >
               <button
-                className="w-full py-3 rounded-lg font-medium bg-[#F0320C] hover:bg-[#d42c0b] text-white"
+              className="w-full py-3 rounded-lg font-bold bg-red-600 hover:bg-red-700 text-white transition-all"
+
                 onClick={() => {
                   addToCart(selectedProduct);
                   closeModal();

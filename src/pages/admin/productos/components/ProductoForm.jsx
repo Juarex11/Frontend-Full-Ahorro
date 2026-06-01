@@ -54,7 +54,7 @@ const ProductoForm = ({ initialData = null, categoryId, onCancel, onSuccess }) =
 
       if (formData.imageFile) form.append("imagen", formData.imageFile);
 
-      let url = "https://apiricoton.cartavirtual.shop/api/producto";
+      let url = "https://apigl.cartavirtual.shop/api/producto";
       let method = "POST";
 
       if (isEditMode) {

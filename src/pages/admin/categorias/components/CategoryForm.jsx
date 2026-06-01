@@ -58,7 +58,7 @@ const CategoryForm = ({ initialData = null, onCancel, onSuccess }) => {
 
       if (formData.imageFile) form.append("imagen", formData.imageFile);
 
-      let url = "https://apiricoton.cartavirtual.shop/api/categorias";
+      let url = "https://apigl.cartavirtual.shop/api/categorias";
       let method = "POST";
 
       if (isEditMode) {

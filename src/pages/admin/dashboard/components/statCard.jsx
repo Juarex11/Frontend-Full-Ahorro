@@ -29,9 +29,9 @@ const StatCard = () => {
     const fetchData = async () => {
       try {
         const [productosRes, categoriasRes, cuponesRes] = await Promise.all([
-          fetch("https://apiricoton.cartavirtual.shop/api/producto"),
-          fetch("https://apiricoton.cartavirtual.shop/api/categorias"),
-          fetch("https://apiricoton.cartavirtual.shop/api/cupon"),
+          fetch("https://apigl.cartavirtual.shop/api/producto"),
+          fetch("https://apigl.cartavirtual.shop/api/categorias"),
+          fetch("https://apigl.cartavirtual.shop/api/cupon"),
         ]);
 
         const productosData = await productosRes.json();

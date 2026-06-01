@@ -42,8 +42,8 @@ const CuponForm = ({ initialData = null, onCancel, onSuccess }) => {
     const fetchData = async () => {
       try {
         const [resCat, resProd] = await Promise.all([
-          fetch("https://apiricoton.cartavirtual.shop/api/categorias"),
-          fetch("https://apiricoton.cartavirtual.shop/api/producto"),
+          fetch("https://apigl.cartavirtual.shop/api/categorias"),
+          fetch("https://apigl.cartavirtual.shop/api/producto"),
         ]);
 
         const catData = await resCat.json();
@@ -89,7 +89,7 @@ const CuponForm = ({ initialData = null, onCancel, onSuccess }) => {
         cantidad_total: formData.cantidad_total,
       };
 
-      const urlBase = "https://apiricoton.cartavirtual.shop/api/cupon";
+      const urlBase = "https://apigl.cartavirtual.shop/api/cupon";
       const method = isEditMode ? "PUT" : "POST";
       const url = isEditMode ? `${urlBase}/${initialData.id_cupon}` : urlBase;
 

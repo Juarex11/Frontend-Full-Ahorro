@@ -5,7 +5,7 @@ import CategoryForm from "./CategoryForm";
 import swal from "sweetalert";
 import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 
-const API_URL = "https://apiricoton.cartavirtual.shop/api/categorias";
+const API_URL = "https://apigl.cartavirtual.shop/api/categorias";
 
 const CategoryTable = () => {
   const [categories, setCategories] = useState([]);
@@ -56,7 +56,8 @@ const CategoryTable = () => {
       id_categoria: category.id_categoria,
       name: category.nombre,
       description: category.descripcion,
-      imageUrl: `https://apiricoton.cartavirtual.shop/${category.imagen_url}`,
+     imageUrl: `https://apigl.cartavirtual.shop/${category.imagen_url.replace(/^\//, "")}`,
+
     });
   };
 
@@ -96,8 +97,7 @@ const CategoryTable = () => {
   }, [filteredCategories, currentPage, pageSize]);
 
   return (
-    <div className="relative bg-white p-6 rounded-2xl">
-      {/* Controles: búsqueda y tamaño de página */}
+    <div className="relative bg-white p-4 md:p-6 rounded-2xl">      {/* Controles: búsqueda y tamaño de página */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
         <div className="flex items-center gap-3">
           <label className="text-gray-700 font-semibold">Mostrar:</label>
@@ -149,7 +149,8 @@ const CategoryTable = () => {
                   <td className="px-6 py-4 text-sm text-gray-500 max-w-xs truncate">{category.descripcion}</td>
                   <td className="px-6 py-4">
                     <img
-                      src={`https://apiricoton.cartavirtual.shop/${category.imagen_url}`}
+                     src={`https://apigl.cartavirtual.shop/${category.imagen_url.replace(/^\//, "")}`}
+
                       alt={category.nombre}
                       className="h-16 w-auto object-cover border rounded-lg shadow-sm"
                     />
@@ -200,7 +201,7 @@ const CategoryTable = () => {
               onClick={() => setSelectedCategory(null)}
             />
             <motion.div
-              className="fixed right-0 top-0 h-full w-1/4 bg-white shadow-2xl z-50 p-6 overflow-y-auto rounded-l-2xl"
+              className="fixed right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl z-50 p-6 overflow-y-auto rounded-l-2xl"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

@@ -6,7 +6,7 @@ import swal from "sweetalert";
 import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 import { useParams } from "react-router-dom";
 
-const API_URL = "https://apiricoton.cartavirtual.shop/api/producto";
+const API_URL = "https://apigl.cartavirtual.shop/api/producto";
 
 const ProductoTable = () => {
   const { id_categoria } = useParams();
@@ -56,7 +56,7 @@ const ProductoTable = () => {
       name: product.nombre,
       description: product.descripcion,
       price: product.precio,
-      imageUrl: `https://apiricoton.cartavirtual.shop/${product.imagen_url}`,
+      imageUrl: `https://apigl.cartavirtual.shop/${product.imagen_url}`,
     });
   };
 
@@ -103,7 +103,7 @@ const ProductoTable = () => {
   }, [filteredProducts, currentPage, pageSize]);
 
   return (
-    <div className="relative bg-white p-6 rounded-2xl">
+    <div className="relative bg-white p-4 md:p-6 rounded-2xl">
       {/* Controles */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
         <div className="flex items-center gap-3">
@@ -134,8 +134,8 @@ const ProductoTable = () => {
       {loading ? (
         <p className="text-gray-500">Cargando productos...</p>
       ) : (
-        <div className="overflow-x-auto rounded-xl shadow-md">
-          <table className="min-w-full divide-y divide-gray-200 bg-white rounded-xl overflow-hidden">
+      <div className="overflow-x-auto rounded-xl shadow-md">
+  <table className="min-w-full divide-y divide-gray-200 bg-white rounded-xl overflow-hidden whitespace-nowrap">
             <thead className="bg-gray-200">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase tracking-wider">ID</th>
@@ -159,7 +159,7 @@ const ProductoTable = () => {
                   </td>
                   <td className="px-6 py-4">
                     <img
-                      src={`https://apiricoton.cartavirtual.shop/${product.imagen_url}`}
+                      src={`https://apigl.cartavirtual.shop/${product.imagen_url}`}
                       alt={product.nombre}
                       className="h-16 w-auto object-cover border rounded-lg shadow-sm"
                     />
@@ -208,7 +208,7 @@ const ProductoTable = () => {
               onClick={() => setSelectedProduct(null)}
             />
             <motion.div
-              className="fixed right-0 top-0 h-full w-1/4 bg-white shadow-2xl z-50 p-6 overflow-y-auto rounded-l-2xl"
+              className="fixed right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl z-50 p-6 overflow-y-auto rounded-l-2xl"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

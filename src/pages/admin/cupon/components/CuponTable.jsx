@@ -5,9 +5,9 @@ import CuponForm from "./CuponForm";
 import swal from "sweetalert";
 import { HiArrowLeft, HiArrowRight } from "react-icons/hi";
 
-const API_URL = "https://apiricoton.cartavirtual.shop/api/cupon";
-const API_CATEGORIAS = "https://apiricoton.cartavirtual.shop/api/categorias";
-const API_PRODUCTOS = "https://apiricoton.cartavirtual.shop/api/producto";
+const API_URL = "https://apigl.cartavirtual.shop/api/cupon";
+const API_CATEGORIAS = "https://apigl.cartavirtual.shop/api/categorias";
+const API_PRODUCTOS = "https://apigl.cartavirtual.shop/api/producto";
 
 const CuponTable = () => {
   const [cupones, setCupones] = useState([]);
@@ -126,7 +126,8 @@ const CuponTable = () => {
   }, [filteredCupones, currentPage, pageSize]);
 
   return (
-    <div className="relative bg-white p-6 rounded-2xl">
+<div className="relative bg-white p-4 md:p-6 rounded-2xl">
+
       {/* Controles superiores */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-4">
         <div className="flex items-center gap-3">
@@ -156,8 +157,9 @@ const CuponTable = () => {
       {loading ? (
         <p className="text-gray-500">Cargando cupones...</p>
       ) : (
-        <div className="overflow-x-auto rounded-xl shadow-md">
-          <table className="min-w-full divide-y divide-gray-200 bg-white rounded-xl overflow-hidden">
+<div className="overflow-x-auto rounded-xl shadow-md" style={{ maxWidth: "calc(100vw - 2rem)" }}>
+
+  <table className="min-w-full divide-y divide-gray-200 bg-white rounded-xl overflow-hidden whitespace-nowrap">
             <thead className="bg-gray-200">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 uppercase">ID</th>
@@ -247,7 +249,7 @@ const CuponTable = () => {
               onClick={() => setSelectedCupon(null)}
             />
             <motion.div
-              className="fixed right-0 top-0 h-full w-1/3 bg-white shadow-2xl z-50 p-6 overflow-y-auto rounded-l-2xl"
+              className="fixed right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl z-50 p-6 overflow-y-auto rounded-l-2xl"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

@@ -1,73 +1,73 @@
 import React, { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router-dom";
-import { RiHome6Line, RiLogoutCircleRLine } from "react-icons/ri";
-import { BsShieldCheck } from "react-icons/bs"; 
+import { RiHome6Line } from "react-icons/ri";
+import { BsShieldCheck } from "react-icons/bs";
 import { FaBook } from "react-icons/fa";
 
 const Sidebar = ({ showMenu, darkMode }) => {
   const location = useLocation();
-  const [active, setActive] = useState("/home"); // por defecto
+  const [active, setActive] = useState("/home");
 
   useEffect(() => {
-    // Cada vez que cambia la ruta, actualizamos el activo
     setActive(location.pathname);
   }, [location.pathname]);
 
   const bgSidebar = "bg-[#141414]";
   const bgItemHover = darkMode ? "hover:bg-[#262837]" : "hover:bg-gray-100";
-  const iconColor = "text-[#F0320C]";
-  const textHover = "group-hover:text-white";
-  const bgActive = darkMode ? "bg-[#262837]" : "bg-gray-100";
-  const bgButtonActive = "bg-[#F0320C] text-white";
+const iconColor = "text-white";
+const bgActive = "bg-red-600/25";
+
+const bgButtonActive = "bg-red-600 text-white";
 
   const menuItems = [
-    { path: "/home", icon: <RiHome6Line className="text-2xl" /> },
-    { path: "/politicas", icon: <BsShieldCheck className="text-2xl" /> },
-    { path: "/terminos", icon: <FaBook className="text-2xl" /> },
+    { path: "/home", icon: <RiHome6Line className="text-2xl" />, label: "Inicio" },
+    { path: "/politicas", icon: <BsShieldCheck className="text-2xl" />, label: "Políticas" },
+    { path: "/terminos", icon: <FaBook className="text-2xl" />, label: "Términos" },
   ];
 
   return (
     <div
-      className={`${bgSidebar} fixed lg:left-0 top-0 w-28 h-full flex flex-col justify-between py-6 rounded-tr-xl rounded-br-xl z-50 transition-all ${
+      className={`${bgSidebar} fixed lg:left-0 top- w-28 h-full flex flex-col justify-between py-16 z-50 transition-all ${
         showMenu ? "left-0" : "-left-full"
       }`}
     >
-      {/* Sección superior: Logo + Menú */}
       <div>
-        <ul className="pl-4">
-          <li>
-            <h1 className={`text-2xl uppercase font-bold text-center my-5 ${iconColor}`}>
-              
-            </h1>
-          </li>
-
+        <ul className="pl-4 flex flex-col gap-6">
           {menuItems.map((item, index) => {
             const isActive = active === item.path;
             return (
               <li
                 key={index}
-                className={`p-4 rounded-tl-xl rounded-bl-xl group transition-colors cursor-pointer ${
+                className={`relative p-4 rounded-tl-xl rounded-bl-xl group transition-colors cursor-pointer ${
                   isActive ? bgActive : bgItemHover
-                } mt-2`}
+                }`}
                 onClick={() => setActive(item.path)}
               >
-                <Link
-                  to={item.path}
-                  className={`flex justify-center items-center p-4 rounded-xl transition-colors ${
-                    isActive
-                      ? `${bgButtonActive}`
-                      : `group-hover:bg-[#F0320C] ${iconColor} group-hover:text-white`
-                  }`}
-                >
-                  {item.icon}
-                </Link>
+                <div className="relative flex justify-center">
+                  <Link
+                    to={item.path}
+                    className={`flex justify-center items-center p-4 rounded-xl transition-colors ${
+                      isActive
+                        ? `${bgButtonActive}`
+                        : `group-hover:bg-red-600 ${iconColor} group-hover:text-white`
+                    }`}
+                  >
+                    {item.icon}
+                  </Link>
+
+                  <span
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 opacity-0 group-hover:opacity-100
+                    bg-red-600 text-white text-xs px-2 py-1 rounded-md transition-all duration-200
+                    translate-y-2 group-hover:translate-y-0 whitespace-nowrap"
+                  >
+                    {item.label}
+                  </span>
+                </div>
               </li>
             );
           })}
         </ul>
       </div>
-
-      {/* Sección inferior: Logout */}
     </div>
   );
 };
